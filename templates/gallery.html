@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Gallery | India Restaurant</title>
+
+    <!-- Bootstrap 5 + Icons + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ---------- GLOBAL ---------- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fcf8f3;
+            color: #1e1e1e;
+            padding-top: 100px;
+        }
+
+        /* ---------- NAVBAR ---------- */
+        .navbar {
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(10px);
+            padding: 14px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .navbar-brand img {
+            height: 65px;
+            width: 65px;
+            border-radius: 50%;
+            border: 3px solid #d4af37;
+            padding: 4px;
+            background: #fff;
+        }
+
+        .brand-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 700;
+            background: linear-gradient(45deg, #c89b3c, #f7d56a, #9f6b00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+        }
+
+        .brand-sub {
+            font-family: 'Poppins', sans-serif;
+            color: #777;
+            letter-spacing: 3px;
+            font-size: 11px;
+        }
+
+        .nav-link {
+            font-family: 'Poppins', sans-serif;
+            font-size: 17px;
+            font-weight: 500;
+            color: #333;
+            padding: 10px 18px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: #fff8e8;
+            color: #c89b3c;
+        }
+
+        .nav-link.active {
+            font-weight: 600;
+            color: #c89b3c;
+            background: #fff8e8;
+        }
+
+        /* ---------- PAGE HEADER ---------- */
+        .page-header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+            border-bottom: 4px solid #d4af37;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #f5e7c8;
+            letter-spacing: 2px;
+        }
+
+        .page-header h1 i {
+            color: #d4af37;
+            margin-right: 14px;
+        }
+
+        .breadcrumb-custom {
+            font-size: 0.95rem;
+            color: #b8a99a;
+            margin-top: 8px;
+        }
+
+        .breadcrumb-custom a {
+            color: #d4af37;
+            text-decoration: none;
+        }
+
+        .breadcrumb-custom a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb-custom .sep {
+            color: #d4af37;
+            margin: 0 8px;
+        }
+
+        .breadcrumb-custom .current {
+            color: #e8ddd0;
+        }
+
+        /* ---------- GALLERY GRID ---------- */
+        .gallery-container {
+            max-width: 1400px;
+            margin: 0 auto 4rem;
+            padding: 0 1.5rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 1.5px solid #d4af37;
+            padding: 0.6rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #2c2c2c;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .filter-btn i {
+            margin-right: 8px;
+            color: #d4af37;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #d4af37;
+            color: white;
+            border-color: #d4af37;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.3);
+        }
+
+        .filter-btn.active i,
+        .filter-btn:hover i {
+            color: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .gallery-item {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1);
+            background: white;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item.is-hidden {
+            display: none;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px) scale(1.01);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+            padding: 1.5rem 1.2rem 1.2rem;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.35s ease;
+        }
+
+        .gallery-item:hover .overlay {
+            transform: translateY(0);
+        }
+
+        .overlay h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .overlay p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .overlay p i {
+            color: #d4af37;
+        }
+
+        .empty-state {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 3rem;
+            color: #6b5f52;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: #d4af37;
+        }
+
+        .empty-state p {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* ---------- LIGHTBOX ---------- */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85%;
+            border-radius: 24px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+            border: 3px solid #d4af37;
+            object-fit: contain;
+        }
+
+        .lightbox .close-btn {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-size: 3rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            background: rgba(0, 0, 0, 0.5);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #d4af37;
+        }
+
+        .lightbox .close-btn:hover {
+            background: #d4af37;
+            color: #1a1a1a;
+            transform: rotate(90deg);
+        }
+
+        .lightbox .caption {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #f5e7c8;
+            font-size: 1.2rem;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 10px 32px;
+            border-radius: 40px;
+            font-weight: 500;
+            border: 1px solid #d4af37;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ---------- FOOTER ---------- */
+        .gallery-footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-top: 1px solid #ddd;
+            margin-top: 2rem;
+            color: #6b5f52;
+            font-size: 0.9rem;
+            background: #f5efe8;
+        }
+
+        .gallery-footer i {
+            color: #d4af37;
+            margin: 0 4px;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 80px;
+            }
+            .brand-title {
+                font-size: 22px;
+            }
+            .brand-sub {
+                font-size: 9px;
+                letter-spacing: 2px;
+            }
+            .navbar-brand img {
+                height: 50px;
+                width: 50px;
+            }
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1.2rem;
+            }
+            .gallery-item img {
+                height: 190px;
+            }
+            .lightbox .close-btn {
+                top: 20px;
+                right: 20px;
+                width: 48px;
+                height: 48px;
+                font-size: 2rem;
+            }
+            .lightbox .caption {
+                font-size: 0.9rem;
+                padding: 8px 18px;
+                bottom: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.8rem;
+            }
+            .gallery-item img {
+                height: 150px;
+            }
+            .filter-btn {
+                padding: 0.4rem 1.2rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar navbar-expand-lg fixed-top shadow-lg">
+
+        <div class="container">
+
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}" style="text-decoration:none;">
+
+                <img src="{% static 'images/logo.png' %}"
+                     alt="India Restaurant"
+                     style="height:65px;width:65px;border-radius:50%;border:3px solid #d4af37;padding:4px;background:#fff;">
+
+                <div style="margin-left:12px;line-height:1.1;">
+                    <div class="brand-title">
+                        India Restaurant
+                    </div>
+                    <small class="brand-sub">
+                        AUTHENTIC INDIAN CUISINE
+                    </small>
+                </div>
+
+            </a>
+
+            <!-- Mobile Button -->
+            <button class="navbar-toggler border-0 shadow-none"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Menu -->
+            <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+
+                <ul class="navbar-nav align-items-lg-center">
+
+                    <li class="nav-item mx-2">
+                        <a class="nav-link" href="{% url 'home' %}">
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item mx-2">
+                        <a class="nav-link" href="{% url 'about' %}">
+                            About
+                        </a>
+                    </li>
+
+                    <li class="nav-item mx-2">
+                        <a class="nav-link" href="{% url 'menu' %}">
+                            Menu
+                        </a>
+                    </li>
+
+                    <li class="nav-item mx-2">
+                        <a class="nav-link active" href="{% url 'gallery' %}">
+                            Gallery
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                    <a class="nav-link"
+                       href="{% url 'contact' %}" 
+                       style="font-family:'Poppins',sans-serif;font-size:17px;font-weight:500;color:#333;">
+                        Contact
+                    </a>
+                </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- ========== PAGE HEADER ========== -->
+    <div class="page-header">
+        <h1><i class="fas fa-camera-retro"></i> Our Gallery</h1>
+        <div class="breadcrumb-custom">
+            <a href="{% url 'home' %}"><i class="fas fa-home"></i> Home</a>
+            <span class="sep">›</span>
+            <span class="current">Gallery</span>
+        </div>
+    </div>
+
+    <!-- ========== GALLERY SECTION ========== -->
+    <div class="gallery-container">
+
+        <!-- Filter Tabs (built from GalleryCategory objects) -->
+        <div class="filter-tabs">
+            <button class="filter-btn active" data-filter="all"><i class="fas fa-th-large"></i> All</button>
+            {% for category in categories %}
+            <button class="filter-btn" data-filter="{{ category.slug }}">
+                <i class="{{ category.icon_class }}"></i> {{ category.name }}
+            </button>
+            {% endfor %}
+        </div>
+
+        <!-- Gallery Grid (rendered from GalleryItem objects) -->
+        <div class="gallery-grid" id="galleryGrid">
+            {% for item in items %}
+            <div class="gallery-item" data-category="{{ item.category.slug }}">
+                <img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">
+                <div class="overlay">
+                    <h3>{{ item.title }}</h3>
+                    <p><i class="fas fa-tag"></i> {{ item.category.name }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state">
+                <i class="fas fa-utensils"></i>
+                <p>No photos yet. Stay tuned!</p>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <!-- ========== LIGHTBOX ========== -->
+    <div class="lightbox" id="lightbox">
+        <span class="close-btn" id="closeLightbox"><i class="fas fa-times"></i></span>
+        <img id="lightboxImg" src="" alt="Enlarged view">
+        <div class="caption" id="lightboxCaption">Dish Name</div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <div class="gallery-footer">
+        <i class="fas fa-utensils"></i> India Restaurant &mdash;
+        <i class="fas fa-camera"></i> A visual journey through our flavors
+    </div>
+
+    <!-- ========== BOOTSTRAP JS ========== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- ========== GALLERY SCRIPT (filter + lightbox only; data now comes from Django) ========== -->
+    <script>
+        (function() {
+
+            const grid = document.getElementById('galleryGrid');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            const closeBtn = document.getElementById('closeLightbox');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const items = document.querySelectorAll('.gallery-item');
+
+            // ----- FILTER -----
+            function applyFilter(filter) {
+                let visibleCount = 0;
+                items.forEach(item => {
+                    const match = filter === 'all' || item.getAttribute('data-category') === filter;
+                    item.classList.toggle('is-hidden', !match);
+                    if (match) visibleCount++;
+                });
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    applyFilter(this.getAttribute('data-filter'));
+                });
+            });
+
+            // ----- LIGHTBOX -----
+            function openLightbox(src, title) {
+                lightboxImg.src = src;
+                lightboxCaption.textContent = title;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightboxFn() {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            grid.addEventListener('click', (e) => {
+                const item = e.target.closest('.gallery-item');
+                if (!item) return;
+                const img = item.querySelector('img');
+                const title = item.querySelector('.overlay h3')?.textContent || 'Delicious Dish';
+                if (img) openLightbox(img.src, title);
+            });
+
+            closeBtn.addEventListener('click', closeLightboxFn);
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightboxFn();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeLightboxFn();
+            });
+
+        })();
+    </script>
+
+</body>
+</html>
